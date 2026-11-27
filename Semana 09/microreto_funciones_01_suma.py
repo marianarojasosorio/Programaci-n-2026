@@ -12,6 +12,16 @@ def sumar_esperas(minutos):
         # TODO: acumule cada minuto en total.
         pass
 
-    return total
+    return total/60
 
 #TODO: llame a la función sumar_esperas y guarde el resultado en una variable. Luego, imprima el resultado en horas.
+
+horas= sumar_esperas(ESPERAS)
+print(sumar_esperas((ESPERAS)))
+print(f"{horas:.2f} horas")
+
+
+totales = []
+totales.append(sumar_esperas([20,60,20,30,]))
+totales.append(sumar_esperas([10,60,180,20]))
+
