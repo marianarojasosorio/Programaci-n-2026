@@ -11,7 +11,7 @@ def contar_aprobados_nativo(filas: list, minimo: float) -> int:
     """Versión resuelta. 'filas' es una lista de diccionarios con 'promedio'."""
     cantidad = 0
     for fila in filas:
-        if fila["promedio"] >= minimo:
+        if fila>= minimo
             cantidad += 1
     return cantidad
 
