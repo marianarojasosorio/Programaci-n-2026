@@ -18,4 +18,7 @@ Compruebe: python verificar.py r5
 """
 
 # Escriba TODO su código debajo de esta línea
-
+import pandas as pd
+from pathlib import Path
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(RUTA)

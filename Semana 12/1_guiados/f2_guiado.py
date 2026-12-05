@@ -16,4 +16,19 @@ Compruebe: python verificar.py g2
 """
 
 # Escriba TODO su código debajo de esta línea
+import pandas as pd
+from pathlib import Path
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(RUTA)
 
+nacimientos= datos['Nacimientos']
+promedio_nacimientos=nacimientos.mean()
+max_nacimientos=nacimientos.max()
+
+filtro=['Año', 'Nacimientos']
+tabla = datos[filtro] # datos[["Año", "Nacimientos"]]
+
+
+print('Tabla Filtradas:\n',tabla.head())
+print(f'Promedio de Nacimientos: {promedio_nacimientos:.2f}')
+print(f'Máximo de Nacimientos: {max_nacimientos}')

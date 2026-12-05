@@ -18,3 +18,28 @@ Compruebe: python verificar.py r3
 
 # Escriba TODO su código debajo de esta línea
 
+import pandas as pd
+from pathlib import Path
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(RUTA)
+
+mi_anio=1997
+filtro=datos['Año']>=mi_anio
+
+desde_mi_anio=datos[filtro]
+
+muchas_defunciones=datos['Defunciones']>25000
+filtro= datos['Año']==2020
+registro_2020=datos[filtro]
+
+print("tabla desde mi año:\n", desde_mi_anio)
+print("cantidad de filas desde mi año:", len(desde_mi_anio))
+print("----------------------")
+print("tabla con muchas defunciones:\n", muchas_defunciones)
+print("cantidad de filas con muchas defunciones:", len(muchas_defunciones))
+print("----------------------")
+print("registro del año 2020:\n", registro_2020)
+print("cantidad de filas del año 2020:", len(registro_2020))
+
+
+
