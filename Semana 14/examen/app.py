@@ -42,10 +42,10 @@ Revisamos:  python comprobar.py
 
 # Escribimos TODO nuestro código debajo de esta línea
 
-from fundamentos import pedir_anio, a_gwh
+from fundamentos import incluir_anio, a_gwh
 from datos import preparar_datos
-from analisis import resumen, planta_record
-from graficos import graficar_por_anio
+from analisis import resumen, planta_mayor
+from graficos import graficar_tendencias
 
 # Mostrar el menu
 def mostrar_menu():
@@ -87,8 +87,8 @@ def main():
         elif opcion == "2":
             minimo = int(datos["Año"].min())
             maximo = int(datos["Año"].max())
-            anio = pedir_anio(minimo, maximo)
-            resultado = planta_record(datos, anio)
+            anio = incluir_anio(minimo, maximo)
+            resultado = planta_mayor(datos, anio)
 
             if resultado is None:
                 print("No hay datos para ese año.")
@@ -108,7 +108,7 @@ def main():
             if fuente == "":
                 fuente = None
 
-            graficar_por_anio(datos, "grafico_anios.png", fuente)
+            graficar_tendencias(datos, "grafico_anios.png", fuente)
             print("Grafico guardado como grafico_anios.png")
 
         # Opción 0: Salir
