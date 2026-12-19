@@ -39,11 +39,15 @@ def graficar_tendencias(df):
 
     serie_x = "Año"
     filtro = ["Energia_total"]
+   
 
     datos = df.groupby(serie_x)[filtro].sum().reset_index()
+    
 
-    # Convertir de kWh a GWh
+    
     datos["Energia_total"] = datos["Energia_total"] / 1000000
+    
+    
 
     grafico = datos.plot(
         x=serie_x,
