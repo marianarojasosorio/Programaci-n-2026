@@ -37,3 +37,33 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+
+from pathlib import Path
+
+import pandas as pd
+
+RUTA = Path(__file__).parent / "generacion_electrica_cr.csv"
+
+def cargar_datos(ruta):
+     try:
+          datos = pd.read_csv(ruta)
+          return datos
+     except FileNotFoundError:
+          print(f"No se encontró el archivo {ruta}")
+          return None
+
+def agregar_energia_total(df):
+     if not df is None:
+          df["Energia_total"] = df["Energia_Punta"] + df["Energia_Valle"]+df['Energia_Noche']
+     return df
+
+def preparar_datos():
+     datos = cargar_datos(RUTA)
+     datos = agregar_energia_total(datos)
+     pd.options.display.float_format = '{:,.2f}'.format
+     return datos
+     
+if __name__ == "__main__":
+     print("Este es datos.py: la única puerta de entrada a los datos")
+     print(preparar_datos())
+     cargar_datos("archivo_no_existe")

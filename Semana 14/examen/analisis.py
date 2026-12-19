@@ -40,3 +40,40 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+from datos import preparar_datos
+
+def resumen(df,anio):
+
+    total = df["Energia_total"].sum()
+
+    hidrica = df[df["Fuente"] == "hídrica"]
+
+    energia_hidrica = hidrica["Energia_total"].sum()
+    
+    datos_anio = df[df['Año'] == anio]
+    total = datos_anio['Energia_total'].sum()
+    produccion = datos_anio.groupby('Planta')['Energia_total'].sum()
+    planta_mayor = produccion.idxmax() if not produccion.empty else None
+    
+
+
+    resumen = {
+        "Total Registros": len(df),
+        "Nombre de plantas": len(df["Planta"].unique()),
+        "Total GWh": round(total / 1000000, 1),
+        "Porcentaje Hídrico": round((energia_hidrica / total) * 100, 1),
+        'Planta record': planta_mayor,
+        'Año':anio
+    }
+
+    return resumen
+if __name__ == "__main__":
+     from datos import preparar_datos
+     df = preparar_datos()
+     anio=int(input('Ingrese el año'))
+     print("\nResumen:", resumen(df,anio))
+        
+     
+     
+               
+     

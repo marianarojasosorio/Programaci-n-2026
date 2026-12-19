@@ -37,9 +37,33 @@ Revisamos:  python comprobar.py
 
 # Escribimos TODO nuestro código debajo de esta línea
 
+def a_gwh(kwh):
+     gwh = kwh / 1000000
+     return round(gwh,1)
+
+def incluir_anio(minimo,maximo):
+     while True:
+          try: 
+               anio=int(input('Incluir año'))
+               
+               if anio >= minimo and anio <= maximo:
+                    return anio
+               
+               else:
+                    print('Error: el año indicado no es válido')
+          except ValueError:
+               print('Incluir número entero válido')
 
 
 
 if __name__ == "__main__":
      pass
      #TODO Aquí va el código de pruebas de este modulo
+
+print('4562000 kwh=', a_gwh(4562000),'Gwh')
+print('O kwh=', a_gwh(0),'Gwh')
+print('49000 kwh', a_gwh(49000),'Gwh')
+
+print('\nIncluir año')
+anio= incluir_anio(2019,2025)
+print('Año Seleccionado', anio)

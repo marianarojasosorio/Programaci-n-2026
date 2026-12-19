@@ -41,3 +41,84 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+
+from fundamentos import pedir_anio, a_gwh
+from datos import preparar_datos
+from analisis import resumen, planta_record
+from graficos import graficar_por_anio
+
+# Mostrar el menu
+def mostrar_menu():
+
+    print("\n===================================")
+    print(" ANALISIS DE GENERACION ELECTRICA")
+    print("===================================")
+    print("1. Resumen general")
+    print("2. Planta record de un año")
+    print("3. Generar grafico")
+    print("0. Salir")
+    print("===================================")
+
+def main():
+
+    # Cargar los datos una sola vez
+    datos = preparar_datos()
+
+    if datos is None:
+        print("No se pudieron cargar los datos. El programa finalizara.")
+        return
+    opcion = ""
+
+    # Repetir el menu hasta seleccionar salir
+    while opcion != "0":
+        mostrar_menu()
+        opcion = input("Seleccione una opcion: ")
+
+        # Opción 1: Resumen general
+        if opcion == "1":
+            resultado = resumen(datos)
+            print("\nRESUMEN GENERAL")
+            print("Registros:", resultado["registros"])
+            print("Plantas:", resultado["plantas"])
+            print("Total GWh:", resultado["total_gwh"])
+            print("Porcentaje hidrica:", resultado["porcentaje_hidrica"], "%")
+
+        # Opción 2: Planta record de un año
+        elif opcion == "2":
+            minimo = int(datos["Año"].min())
+            maximo = int(datos["Año"].max())
+            anio = pedir_anio(minimo, maximo)
+            resultado = planta_record(datos, anio)
+
+            if resultado is None:
+                print("No hay datos para ese año.")
+
+            else:
+                energia_gwh = a_gwh(resultado[1])
+                print("\nPLANTA CON MAYOR PRODUCCION")
+                print("Año:", anio)
+                print("Planta:", resultado[0])
+                print("Energia:", energia_gwh, "GWh")
+
+        # Opción 3: Generar grafico
+        elif opcion == "3":
+            fuente = input("Ingrese una fuente (Enter para todas): ")
+            fuente = fuente.strip()
+
+            if fuente == "":
+                fuente = None
+
+            graficar_por_anio(datos, "grafico_anios.png", fuente)
+            print("Grafico guardado como grafico_anios.png")
+
+        # Opción 0: Salir
+        elif opcion == "0":
+            print("\nGracias por utilizar el programa.")
+
+        # Opción inválida
+        else:
+            print("\nOpción no válida. Intente nuevamente.")
+
+# EJECUTAR PROGRAMA
+if __name__ == "__main__":
+    main()

@@ -32,5 +32,37 @@ Revisamos:  python comprobar.py
 
 © 2026 Prof. Andrés Mena Abarca · TD10 Programación · Material de uso educativo.
 """
-
+import matplotlib.pyplot as plt
 # Escribimos TODO nuestro código debajo de esta línea
+
+def graficar_tendencias(df):
+
+    serie_x = "Año"
+    filtro = ["Energia_total"]
+
+    datos = df.groupby(serie_x)[filtro].sum().reset_index()
+
+    # Convertir de kWh a GWh
+    datos["Energia_total"] = datos["Energia_total"] / 1000000
+
+    grafico = datos.plot(
+        x=serie_x,
+        y=filtro,
+        kind="line",
+        marker="o",
+        title="Energía total por año en Costa Rica",
+        xlabel="Año",
+        ylabel="Energía (GWh)",
+        figsize=(10, 6)
+    )
+
+    plt.xticks(datos[serie_x])
+    plt.grid(True)
+
+    return grafico
+if __name__ == "__main__":
+    from datos import preparar_datos
+
+    df = preparar_datos()
+    graficar_tendencias(df)
+    plt.show()
