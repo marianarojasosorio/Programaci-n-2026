@@ -6,11 +6,7 @@
 
 from datos import preparar_datos
 
-
-# ==========================================
-# 1. RESUMEN GENERAL
-# ==========================================
-
+#Resumen general
 def resumen(datos):
 
     if datos.empty:
@@ -22,7 +18,7 @@ def resumen(datos):
 
     registros = len(datos)
 
-    # Contar los diferentes planteles
+    # Contar los planteles diferentes
     lista_plantel = []
 
     for nombre in datos["Plantel"]:
@@ -31,7 +27,7 @@ def resumen(datos):
 
     planteles = len(lista_plantel)
 
-    # Sumar todos los impuestos
+# Sumar todos los impuestos recaudados
     impuesto_recaudado = datos["Impuesto recaudado"].sum()
 
     return {
@@ -41,9 +37,7 @@ def resumen(datos):
     }
 
 
-# ==========================================
-# 2. RECAUDACIÓN DE IMPUESTOS POR PLANTEL
-# ==========================================
+#Cual fue el plantel que más recaudó impuestos en de enero a octubre 2024
 
 def recaudacion_planteles(datos):
 
@@ -57,7 +51,7 @@ def recaudacion_planteles(datos):
     mayor_recaudacion = None
     plantel_mayor = ""
 
-    # Calcular los impuestos por plantel
+    # Calcular la recaudación por plantel
     for nombre in lista_plantel:
 
         filtro = datos[datos["Plantel"] == nombre]
@@ -68,7 +62,7 @@ def recaudacion_planteles(datos):
         print("Impuesto recaudado:", f"{impuesto:,.2f}")
         print("-----------------------------")
 
-        # Identificar el plantel que más recaudó
+        # Identificar el plantel con mayor recaudación
         if mayor_recaudacion is None or impuesto > mayor_recaudacion:
 
             mayor_recaudacion = impuesto
@@ -76,46 +70,41 @@ def recaudacion_planteles(datos):
 
     return plantel_mayor, mayor_recaudacion
 
+#Cual fue el hidrocarburo que más recaudó impuestos de enero a octubre del 2024
 
-# ==========================================
-# 3. RECAUDACIÓN POR TIPO DE HIDROCARBURO
-# ==========================================
+def recaudacion_productos(datos):
 
-def recaudacion_hidrocarburos(datos):
+    lista_productos = []
 
-    lista_hidrocarburos = []
-
-    # Guardar los tipos de hidrocarburos sin repetir
-    for nombre in datos["tipo"]:
-        if nombre not in lista_hidrocarburos:
-            lista_hidrocarburos.append(nombre)
+    # Guardar productos sin repetir
+    for nombre in datos["Producto"]:
+        if nombre not in lista_productos:
+            lista_productos.append(nombre)
 
     mayor_recaudacion = None
-    hidrocarburo_mayor = ""
+    producto_mayor = ""
 
-    # Calcular los impuestos por hidrocarburo
-    for nombre in lista_hidrocarburos:
+    # Calcular la recaudación por producto
+    for nombre in lista_productos:
 
-        filtro = datos[datos["tipo"] == nombre]
+        filtro = datos[datos["Producto"] == nombre]
 
         impuesto = filtro["Impuesto recaudado"].sum()
 
-        print("Hidrocarburo:", nombre)
+        print("Producto:", nombre)
         print("Impuesto recaudado:", f"{impuesto:,.2f}")
         print("-----------------------------")
 
-        # Identificar cuál recaudó más impuestos
+        # Identificar el producto con mayor recaudación
         if mayor_recaudacion is None or impuesto > mayor_recaudacion:
 
             mayor_recaudacion = impuesto
-            hidrocarburo_mayor = nombre
+            producto_mayor = nombre
 
-    return hidrocarburo_mayor, mayor_recaudacion
+    return producto_mayor, mayor_recaudacion
 
 
-# ==========================================
-# 4. PRUEBAS DEL MÓDULO
-# ==========================================
+#Prueba
 
 if __name__ == "__main__":
 
@@ -123,8 +112,8 @@ if __name__ == "__main__":
 
     if df is not None and not df.empty:
 
-        # RESUMEN GENERAL
-        print("\n========== RESUMEN GENERAL ==========")
+        
+        print("\nRESUMEN GENERAL")
 
         resultado = resumen(df)
 
@@ -135,8 +124,8 @@ if __name__ == "__main__":
             f'{resultado["impuesto_recaudado"]:,.2f}'
         )
 
-        # RECAUDACIÓN POR PLANTEL
-        print("\n========== RECAUDACIÓN POR PLANTEL ==========")
+        
+        print("\nRECAUDACIÓN POR PLANTEL")
 
         resultado_plantel = recaudacion_planteles(df)
 
@@ -144,14 +133,14 @@ if __name__ == "__main__":
         print("Plantel:", resultado_plantel[0])
         print("Total recaudado:", f"{resultado_plantel[1]:,.2f}")
 
-        # RECAUDACIÓN POR HIDROCARBURO
-        print("\n========== RECAUDACIÓN POR HIDROCARBURO ==========")
+        # RECAUDACIÓN POR PRODUCTO
+        print("\nRECAUDACIÓN POR PRODUCTO")
 
-        resultado_hidrocarburo = recaudacion_hidrocarburos(df)
+        resultado_producto = recaudacion_productos(df)
 
-        print("\nHIDROCARBURO CON MAYOR RECAUDACIÓN")
-        print("Hidrocarburo:", resultado_hidrocarburo[0])
-        print("Total recaudado:", f"{resultado_hidrocarburo[1]:,.2f}")
+        print("\nPRODUCTO CON MAYOR RECAUDACIÓN")
+        print("Producto:", resultado_producto[0])
+        print("Total recaudado:", f"{resultado_producto[1]:,.2f}")
 
     else:
         print("No se encontraron datos para analizar.")
