@@ -10,7 +10,7 @@ PASOS
        a. Pida la tabla con preparar_datos. Si es None, termine.
        b. Repita este menú hasta que elijan 0:
             1. Resumen general
-            2. Ver un periodo (Escribir mes)
+            2. Ver un resumen por periodo (Escribir mes)
             3. Ver gráfico 
             0. Salir
        c. Si escriben letras donde va un número, el programa no debe caerse:
@@ -38,7 +38,7 @@ def mostrar_menu():
 
     print(" ANALISIS DE RECOLECCIÓN DE IMPUESTO POR HIDOCARBUROS ENERO - OCTUBRE 2024")
     print("1. Resumen general")
-    print("2. Ver un periodo")
+    print("2. Ver un resumen por periodo")
     print("3. Generar grafico")
     print("0. Salir")
 
@@ -49,50 +49,62 @@ def main():
     if datos is None:
         print("No se pudieron cargar los datos. El programa finalizara.")
         return
-    opcion = ""
 
     # Repetir el menu hasta seleccionar salir
-    while opcion != "0":
+    while True:
         mostrar_menu()
-        opcion = input("Seleccione una opcion: ")
+
+        try:
+            opcion = int(input("Seleccione una opcion: "))
+        except ValueError:
+            print("\nDebe escribir un número. Intente nuevamente.")
+            continue
 
         # Opción 1: Resumen general
-        if opcion == "1":
+        if opcion == 1:
             resultado = resumen(datos)
             print("\nRESUMEN GENERAL")
             print("Registros:", resultado["registros"])
-            print("Planteles:", resultado["plantel"])
-            
-        # Opción 2: Planel record de enero a octubre 2024
-        elif opcion == "2":
-            minimo = int(datos["Año"].min())
-            maximo = int(datos["Año"].max())
-            anio = pedir_anio(minimo, maximo)
-            resultado = planta_record(datos, anio)
+            print("Planteles:", resultado["planteles"])
+            print(
+                "Impuesto recaudado en CRC de Enero a Octubre del 2024:",
+                f'{resultado["impuesto_recaudado"]:,.2f}',
+            )
 
-            if resultado is None:
-                print("No hay datos para ese año.")
+        # Opción 2: Ver un resumen por un periodo (de enero a octubre 2024)
+        elif opcion == 2:
+            print("\nMeses disponibles:")
+            for mes in meses:
+                print(mes)
+            mes_elegido = input("Ingrese el mes: ").strip().capitalize()
 
+            if mes_elegido in meses:
+                filtro = datos[
+                    datos["Mes"].astype(str).str.strip().str.lower()
+                    == mes_elegido.lower()
+                ]
+
+                if filtro.empty:
+                    print("No se encontraron datos para ese mes.")
+                else:
+                    print("\nMES:", mes_elegido)
+                    print("\nRECAUDACIÓN DE IMPUESTOS POR PLANTEL")
+                    recaudacion_planteles(filtro)
+                    impuesto_total = filtro["Impuesto recaudado"].sum()
+                    print(
+                        "\nTOTAL DE IMPUESTOS RECAUDADOS EN EL MES:",
+                        f"{impuesto_total:,.2f}"
+                    )
             else:
-                energia_gwh = a_gwh(resultado[1])
-                print("\nPLANTA CON MAYOR PRODUCCION")
-                print("Año:", anio)
-                print("Planta:", resultado[0])
-                print("Energia:", energia_gwh, "GWh")
+                print("El mes ingresado no es válido.")
 
-        # Opción 3: Generar grafico
-        elif opcion == "3":
-            fuente = input("Ingrese una fuente (Enter para todas): ")
-            fuente = fuente.strip()
-
-            if fuente == "":
-                fuente = None
-
-            graficar_por_anio(datos, "grafico_anios.png", fuente)
-            print("Grafico guardado como grafico_anios.png")
+        elif opcion == 3:
+            grafico = graficar_tendencias(datos)
+            grafico.figure.savefig("Grafico tendencias enero - octubre 2024.png")
+            plt.show()
 
         # Opción 0: Salir
-        elif opcion == "0":
+        elif opcion == 0:
             print("\nGracias por utilizar el programa.")
 
         # Opción inválida
